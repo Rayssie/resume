@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孟祥瑜 Rayssie｜個人履歷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F6F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F0EA;
+      --border: #E6E1D8;
+      --accent: #5B7065;
+      --accent-dark: #3F5047;
+      --accent-tint: #EDF1EE;
+      --text: #2C2C2A;
+      --text-secondary: #5C5B57;
+      --text-muted: #8A8882;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 14px rgba(44, 44, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 246, 242, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-dark);
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      border: 1px solid rgba(91, 112, 101, 0.25);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* Fade-in Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* 
+      ======================================================
+      【如何替換個人照片】
+      1. 將你的照片（例如 photo.jpg）放在與 index.html 同一資料夾。
+      2. 在下方 .photo-box 內移除 <div class="photo-placeholder">...</div>，
+         並取消註解 <img src="photo.jpg" alt="孟祥瑜" /> 即可。
+      ======================================================
+    */
+    .photo-box {
+      width: 124px;
+      height: 124px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      padding: 0.75rem;
+    }
+
+    .photo-placeholder svg {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 0.35rem;
+      stroke: var(--accent);
+      opacity: 0.65;
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-name {
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .hero-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+    }
+
+    .contact-pill.static {
+      cursor: default;
+    }
+
+    .contact-pill.static:hover {
+      border-color: var(--border);
+      color: var(--text-secondary);
+      background: var(--bg);
+    }
+
+    .contact-pill svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Section Styling */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1.1em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* About */
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      text-align: justify;
+    }
+
+    .about-text + .about-text {
+      margin-top: 0.75rem;
+    }
+
+    /* Education & Metrics */
+    .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-school {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-dept {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-period {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .metric-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      line-height: 1.3;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .trend-bar {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .trend-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .trend-steps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      color: var(--text-secondary);
+    }
+
+    .trend-step strong {
+      color: var(--accent-dark);
+    }
+
+    .trend-arrow {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .sub-heading {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toeic-note {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.83rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+    }
+
+    .course-tag .score {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .course-tag .rank {
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.05rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Collapsible Accordion */
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      border: 1px solid rgba(91, 112, 101, 0.22);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .accordion-btn:hover {
+      background: #E2E9E4;
+    }
+
+    .accordion-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      margin-top: 1rem;
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    /* Filter Tabs for Transcript */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .filter-tab {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.82rem;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.62rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.num {
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+
+    tr.highlight-row td {
+      background: rgba(237, 241, 238, 0.45);
+    }
+
+    .rank-top {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* Timeline (Experience & Activities) */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 1.35rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--accent);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .item-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-date {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .item-org {
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Honors List */
+    .honors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .honor-card {
+      padding: 1rem 1.2rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: var(--radius-sm);
+    }
+
+    .honor-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .honor-meta {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Skills & Certifications */
+    .cert-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.05rem 1.25rem;
+      background: var(--accent-tint);
+      border: 1px solid rgba(91, 112, 101, 0.25);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.4rem;
+    }
+
+    .cert-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .cert-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .cert-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--accent);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .skill-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-pill {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.84rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    /* UCAN Bars */
+    .ucan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem 1.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .ucan-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .ucan-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .ucan-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ucan-score {
+      font-family: 'Inter', sans-serif;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .ucan-track {
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ucan-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.75rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.75rem 1.25rem;
+        gap: 1.25rem;
+      }
+
+      .hero-name-row,
+      .contact-list {
+        justify-content: center;
+      }
+
+      .section {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ucan-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-brand {
+        display: none;
+      }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 13px;
+      }
+
+      .navbar,
+      .btn-print,
+      .toast,
+      .filter-tabs {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .section {
+        box-shadow: none;
+        border: 1px solid #DDD;
+        break-inside: avoid;
+        margin-bottom: 1rem;
+        padding: 1.25rem;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部極簡浮動導覽列 -->
+  <nav class="navbar" aria-label="主導覽列">
+    <div class="nav-inner">
+      <div class="nav-brand">孟祥瑜 Rayssie</div>
+      <ul class="nav-links">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#education">學歷與成績</a></li>
+        <li><a href="#experience">培訓與活動</a></li>
+        <li><a href="#honors">榮譽與獎學金</a></li>
+        <li><a href="#skills">證照與職能</a></li>
+      </ul>
+      <button class="btn-print" onclick="window.print()" title="列印或存成 PDF">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        列印 / PDF
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. 個人頁首 -->
+    <header class="hero reveal">
+      <div class="hero-info">
+        <div class="hero-name-row">
+          <h1 class="hero-name">孟祥瑜</h1>
+          <span class="hero-en">Rayssie</span>
+        </div>
+        <p class="hero-subtitle">長榮大學 資訊工程學系 三年級｜實習・升學履歷</p>
+
+        <div class="contact-list">
+          <button class="contact-pill" onclick="copyText('siangyu79rays@gmail.com', '已複製 Email')" title="點擊複製 Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            siangyu79rays@gmail.com
+          </button>
+
+          <button class="contact-pill" onclick="copyText('0966873709', '已複製手機號碼')" title="點擊複製手機號碼">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            0966-873-709
+          </button>
+
+          <span class="contact-pill static">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            台南｜高雄
+          </span>
+
+          <a class="contact-pill" href="https://github.com/Rayssie" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 關於我 -->
+    <section id="about" class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">關於我</h2>
+        <span class="section-en">About</span>
+      </div>
+      <p class="about-text">
+        目前就讀於長榮大學資訊工程學系三年級，具備高度自律與持續學習的熱忱。大學期間學業表現穩定成長，學期平均由 80.71 進步至 91.42，累計系級排名達前 13.6%（6 / 44），並在雲端服務佈建、資訊安全管理、影像處理、嵌入式系統等核心專業課程取得全班第一名。
+      </p>
+      <p class="about-text">
+        課業之外，我積極透過實作工作坊與跨領域活動累積實力，已考取 TQC+ Java 程式語言認證，並完成國科會南科智慧機器人技術暑期營及 NVIDIA Isaac Sim、智慧物聯網等實務培訓；同時擔任班級學藝股長、新生定向輔導幹部與全大運志工，培養良好的責任感與團隊協作能力。期待透過實習或進一步深造，將所學投入真實場域並持續精進。
+      </p>
+    </section>
+
+    <!-- 3. 學歷與學業成績 -->
+    <section id="education" class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">學歷與學業成績</h2>
+        <span class="section-en">Education &amp; Academics</span>
+      </div>
+
+      <div class="edu-top">
+        <div>
+          <div class="edu-school">長榮大學（Chang Jung Christian University）</div>
+          <div class="edu-dept">資訊工程學系 日間部・學士班三年級</div>
+        </div>
+        <span class="edu-period">2024 – 預計 2028</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">6 / 44</div>
+          <div class="metric-label">累計系級排名（前 13.6%）</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">91.42</div>
+          <div class="metric-label">114-2 學期平均成績</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">4 / 44</div>
+          <div class="metric-label">114-2 單學期排名</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">89</div>
+          <div class="metric-label">累計及格學分</div>
+        </div>
+      </div>
+
+      <div class="trend-bar">
+        <span class="trend-label">學期平均進步趨勢</span>
+        <div class="trend-steps">
+          <span class="trend-step">113-1 <strong>80.71</strong> (17/46)</span>
+          <span class="trend-arrow">→</span>
+          <span class="trend-step">113-2 <strong>86.41</strong> (10/45)</span>
+          <span class="trend-arrow">→</span>
+          <span class="trend-step">114-1 <strong>87.27</strong> (6/44)</span>
+          <span class="trend-arrow">→</span>
+          <span class="trend-step">114-2 <strong>91.42</strong> (4/44)</span>
+        </div>
+      </div>
+
+      <div class="sub-heading">
+        <span>亮點核心課程</span>
+      </div>
+      <div class="course-tags">
+        <span class="course-tag">雲端服務佈建與設計 <span class="score">99</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">資訊安全管理 <span class="score">99</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">影像處理 <span class="score">99</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">多媒體概論 <span class="score">99</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">網頁互動程式設計 <span class="score">98</span> <span class="rank">4/49</span></span>
+        <span class="course-tag">物聯網程式設計 <span class="score">95</span> <span class="rank">3/40</span></span>
+        <span class="course-tag">機率與統計 <span class="score">92</span> <span class="rank">3/35</span></span>
+        <span class="course-tag">嵌入式系統 <span class="score">91</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">資料結構 <span class="score">88</span></span>
+      </div>
+
+      <div class="sub-heading">
+        <span>四學期英文修課表現</span>
+        <span class="toeic-note">備考計畫：預計大三下學期報考多益（TOEIC）</span>
+      </div>
+      <div class="course-tags">
+        <span class="course-tag">113-1 英文 I <span class="score">90</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">113-2 英文 II <span class="score">90</span> <span class="rank">第 1 名</span></span>
+        <span class="course-tag">114-1 外語初級－英文 I <span class="score">92</span> <span class="rank">3/36</span></span>
+        <span class="course-tag">114-2 外語初級－英文 II <span class="score">99</span> <span class="rank">第 1 名</span></span>
+      </div>
+
+      <!-- 可展開／收合歷年完整修課成績表 -->
+      <button class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this, 'transcript-panel')">
+        <span>展開歷年完整修課成績表（113-1 至 114-2，共 36 門課）</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div id="transcript-panel" class="accordion-panel">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" onclick="filterTranscript('all', this)">全部學期</button>
+          <button class="filter-tab" onclick="filterTranscript('114-2', this)">114-2 (91.42)</button>
+          <button class="filter-tab" onclick="filterTranscript('114-1', this)">114-1 (87.27)</button>
+          <button class="filter-tab" onclick="filterTranscript('113-2', this)">113-2 (86.41)</button>
+          <button class="filter-tab" onclick="filterTranscript('113-1', this)">113-1 (80.71)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>學期</th>
+                <th>課程名稱</th>
+                <th>必/選</th>
+                <th>學分</th>
+                <th>成績</th>
+                <th>班級排名</th>
+              </tr>
+            </thead>
+            <tbody id="transcript-body">
+              <!-- 114-2 -->
+              <tr data-sem="114-2" class="highlight-row"><td class="num">114-2</td><td>雲端服務佈建與設計</td><td>選</td><td class="num">2</td><td class="num"><strong>99</strong></td><td class="num rank-top">1 / 18</td></tr>
+              <tr data-sem="114-2" class="highlight-row"><td class="num">114-2</td><td>資訊安全管理</td><td>選</td><td class="num">3</td><td class="num"><strong>99</strong></td><td class="num rank-top">1 / 44</td></tr>
+              <tr data-sem="114-2" class="highlight-row"><td class="num">114-2</td><td>外語初級－英文 II</td><td>必</td><td class="num">2</td><td class="num"><strong>99</strong></td><td class="num rank-top">1 / 36</td></tr>
+              <tr data-sem="114-2" class="highlight-row"><td class="num">114-2</td><td>網頁互動程式設計</td><td>選</td><td class="num">3</td><td class="num"><strong>98</strong></td><td class="num rank-top">4 / 49</td></tr>
+              <tr data-sem="114-2"><td class="num">114-2</td><td>環境、資源與生態</td><td>必</td><td class="num">2</td><td class="num">95</td><td class="num">14 / 55</td></tr>
+              <tr data-sem="114-2" class="highlight-row"><td class="num">114-2</td><td>機率與統計</td><td>選</td><td class="num">3</td><td class="num"><strong>92</strong></td><td class="num rank-top">3 / 35</td></tr>
+              <tr data-sem="114-2" class="highlight-row"><td class="num">114-2</td><td>嵌入式系統</td><td>必</td><td class="num">3</td><td class="num"><strong>91</strong></td><td class="num rank-top">1 / 55</td></tr>
+              <tr data-sem="114-2"><td class="num">114-2</td><td>離散數學</td><td>必</td><td class="num">3</td><td class="num">79</td><td class="num">26 / 60</td></tr>
+              <tr data-sem="114-2"><td class="num">114-2</td><td>邏輯設計</td><td>必</td><td class="num">3</td><td class="num">77</td><td class="num">13 / 71</td></tr>
+
+              <!-- 114-1 -->
+              <tr data-sem="114-1" class="highlight-row"><td class="num">114-1</td><td>影像處理</td><td>選</td><td class="num">3</td><td class="num"><strong>99</strong></td><td class="num rank-top">1 / 50</td></tr>
+              <tr data-sem="114-1" class="highlight-row"><td class="num">114-1</td><td>物聯網程式設計</td><td>選</td><td class="num">3</td><td class="num"><strong>95</strong></td><td class="num rank-top">3 / 40</td></tr>
+              <tr data-sem="114-1" class="highlight-row"><td class="num">114-1</td><td>外語初級－英文 I</td><td>必</td><td class="num">2</td><td class="num"><strong>92</strong></td><td class="num rank-top">3 / 36</td></tr>
+              <tr data-sem="114-1"><td class="num">114-1</td><td>理財與生活</td><td>必</td><td class="num">2</td><td class="num">91</td><td class="num">19 / 59</td></tr>
+              <tr data-sem="114-1"><td class="num">114-1</td><td>金融證券法規</td><td>選</td><td class="num">3</td><td class="num">91</td><td class="num">7 / 39</td></tr>
+              <tr data-sem="114-1"><td class="num">114-1</td><td>資料結構</td><td>必</td><td class="num">3</td><td class="num">88</td><td class="num">17 / 64</td></tr>
+              <tr data-sem="114-1"><td class="num">114-1</td><td>線性代數</td><td>必</td><td class="num">3</td><td class="num">80</td><td class="num">13 / 58</td></tr>
+              <tr data-sem="114-1"><td class="num">114-1</td><td>物件導向程式設計</td><td>選</td><td class="num">3</td><td class="num">65</td><td class="num">20 / 44</td></tr>
+
+              <!-- 113-2 -->
+              <tr data-sem="113-2" class="highlight-row"><td class="num">113-2</td><td>多媒體概論</td><td>選</td><td class="num">3</td><td class="num"><strong>99</strong></td><td class="num rank-top">1 / 51</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>資訊倫理</td><td>必</td><td class="num">2</td><td class="num">91</td><td class="num">11 / 50</td></tr>
+              <tr data-sem="113-2" class="highlight-row"><td class="num">113-2</td><td>英文 II</td><td>必</td><td class="num">2</td><td class="num"><strong>90</strong></td><td class="num rank-top">1 / 39</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>靜態網頁設計</td><td>必</td><td class="num">3</td><td class="num">85</td><td class="num">13 / 47</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>閱讀與表達</td><td>必</td><td class="num">2</td><td class="num">85</td><td class="num">7 / 48</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>電子通用設計</td><td>選</td><td class="num">3</td><td class="num">83</td><td class="num">18 / 36</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>科技英文</td><td>選</td><td class="num">2</td><td class="num">82</td><td class="num">18 / 38</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>淨零永續生活與實踐</td><td>必</td><td class="num">2</td><td class="num">82</td><td class="num">19 / 49</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>程式設計</td><td>必</td><td class="num">3</td><td class="num">80</td><td class="num">14 / 57</td></tr>
+              <tr data-sem="113-2"><td class="num">113-2</td><td>體育 II</td><td>必</td><td class="num">0</td><td class="num">77</td><td class="num">42 / 63</td></tr>
+
+              <!-- 113-1 -->
+              <tr data-sem="113-1" class="highlight-row"><td class="num">113-1</td><td>英文 I</td><td>必</td><td class="num">2</td><td class="num"><strong>90</strong></td><td class="num rank-top">1 / 39</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>生命探索與行動</td><td>必</td><td class="num">2</td><td class="num">85</td><td class="num">67 / 77</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>基礎程式設計</td><td>必</td><td class="num">3</td><td class="num">83</td><td class="num">19 / 56</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>網際網路概論</td><td>選</td><td class="num">3</td><td class="num">83</td><td class="num">29 / 56</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>微積分</td><td>必</td><td class="num">3</td><td class="num">82</td><td class="num">14 / 74</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>體育 I</td><td>必</td><td class="num">0</td><td class="num">80</td><td class="num">3 / 78</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>電子商務</td><td>選</td><td class="num">3</td><td class="num">79</td><td class="num">9 / 47</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>計算機概論</td><td>必</td><td class="num">3</td><td class="num">74</td><td class="num">28 / 56</td></tr>
+              <tr data-sem="113-1"><td class="num">113-1</td><td>程式設計實務</td><td>選</td><td class="num">2</td><td class="num">71</td><td class="num">33 / 54</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 專業培訓與校園經歷 -->
+    <section id="experience" class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">專業培訓與校園經歷</h2>
+        <span class="section-en">Training &amp; Campus Activities</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="item-top">
+            <div class="item-title">智慧機器人技術暑期營｜結業學員</div>
+            <span class="item-date">2026 / 08</span>
+          </div>
+          <div class="item-org">國家科學及技術委員會南部科學園區管理局（南科嘉義園區科技人才儲訓班）</div>
+          <p class="item-desc">完成共計 32 小時智慧機器人技術密集儲訓課程，深入接觸智慧機器人系統架構與實務應用，取得官方人才儲訓課程結業證書。</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="item-top">
+            <div class="item-title">114 學年度新生定向輔導活動｜輔導幹部</div>
+            <span class="item-date">2025 / 10</span>
+          </div>
+          <div class="item-org">長榮大學・獲記小功 1 次</div>
+          <p class="item-desc">協助新生適應校園環境與活動引導，因態度認真負責、現場協調表現績優，獲校方記小功表揚。</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="item-top">
+            <div class="item-title">114 年全國大專校院運動會（全大運）｜志工服務</div>
+            <span class="item-date">2024 / 11 – 2025 / 06</span>
+          </div>
+          <div class="item-org">長榮大學・獲記嘉獎 1 次</div>
+          <p class="item-desc">完整參與 4 場次大型賽事志工基礎訓練與現場分工管理課程，並實際投入全大運賽事服務，成績優良獲記嘉獎。</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="item-top">
+            <div class="item-title">班級學藝股長</div>
+            <span class="item-date">2025 / 02 – 2025 / 06</span>
+          </div>
+          <div class="item-org">長榮大學 資訊工程學系（113-2）・獲記嘉獎 2 次</div>
+          <p class="item-desc">負責班級課務聯繫與學習事務協助，執行認真盡職、表現優異，獲記嘉獎兩次肯定。</p>
+        </div>
+      </div>
+
+      <!-- 可展開／收合工作坊與講座清單 -->
+      <button class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this, 'activities-panel')">
+        <span>展開精選 AI、物聯網與跨領域工作坊／講座紀錄</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div id="activities-panel" class="accordion-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>類型</th>
+                <th>活動名稱</th>
+                <th>主辦單位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row"><td class="num">2026-12-19</td><td>工作坊</td><td>【AI 學院】物聯網與智慧機器人模擬實務工作坊：NVIDIA Isaac Sim</td><td>資訊與設計學院</td></tr>
+              <tr><td class="num">2026-12-10</td><td>講座</td><td>【AI 學院】從創意發展到創造新提案：企劃思考與簡報表達實戰</td><td>資訊與設計學院</td></tr>
+              <tr><td class="num">2026-12-05</td><td>講座</td><td>【AI 學院】從真實數據到 AI 實戰：人工智能教學創新與進階應用</td><td>資訊與設計學院</td></tr>
+              <tr><td class="num">2026-10-29</td><td>講座</td><td>【財金系】看技法的威力：AI 案例應用示範</td><td>財金系</td></tr>
+              <tr><td class="num">2026-04–05</td><td>工作坊</td><td>英語 100：英語自由演講／談話工作坊（共參與 4 場次）</td><td>語言中心</td></tr>
+              <tr class="highlight-row"><td class="num">2025-11-28</td><td>工作坊</td><td>智慧物聯網實務工作坊 (2/2)</td><td>資訊與設計學院</td></tr>
+              <tr><td class="num">2025-10-09</td><td>講座</td><td>數位健康與運動國際學術講座（國際場／國內場）</td><td>人工智慧研究中心</td></tr>
+              <tr><td class="num">2024-11-15</td><td>講座</td><td>2024 CJCU 運動員照顧與運動表現國際學術講座</td><td>人工智慧研究中心</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 競賽榮譽與獎學金 -->
+    <section id="honors" class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">競賽榮譽與獎助學金</h2>
+        <span class="section-en">Honors &amp; Scholarships</span>
+      </div>
+
+      <div class="honors-list">
+        <div class="honor-card">
+          <div class="item-top">
+            <div class="honor-title">114-1 英語簡報比賽｜團體組第三名</div>
+            <span class="item-date">2025 / 11</span>
+          </div>
+          <div class="honor-meta">長榮大學 語文教育中心｜參賽主題：<em>Virtual Reality and Augmented Reality - Psychological Medical Applications</em></div>
+        </div>
+
+        <div class="honor-card">
+          <div class="item-top">
+            <div class="honor-title">高雄市清寒優秀學生獎學金（連續三學期獲獎）</div>
+            <span class="item-date">113-2・114-1・114-2</span>
+          </div>
+          <div class="honor-meta">高雄市政府核發（長榮大學代轉發）｜憑藉優良學業成績連續三學期獲頒</div>
+        </div>
+
+        <div class="honor-card">
+          <div class="item-top">
+            <div class="honor-title">長榮大學專案獎助學金</div>
+            <span class="item-date">114-2・115-1</span>
+          </div>
+          <div class="honor-meta">長榮大學核發｜連續兩學期獲頒校內外專案獎學金補助</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 專業證照、技能與 UCAN 職能 -->
+    <section id="skills" class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">專業證照、技能與職能</h2>
+        <span class="section-en">Certifications &amp; Skills</span>
+      </div>
+
+      <div class="cert-box">
+        <div>
+          <div class="cert-name">TQC+ 專業設計人才認證｜程式語言 Java 第 2 版</div>
+          <div class="cert-sub">財團法人中華民國電腦技能基金會（CSF）｜證照編號：232250600000240</div>
+        </div>
+        <span class="cert-badge">2025 / 06 取得</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="sub-heading"><span>核心技術與修課領域</span></div>
+        <div class="skill-pills">
+          <span class="skill-pill">Java（TQC+ 認證）</span>
+          <span class="skill-pill">HTML / CSS / 網頁互動開發</span>
+          <span class="skill-pill">資料結構</span>
+          <span class="skill-pill">雲端服務佈建與設計</span>
+          <span class="skill-pill">嵌入式系統</span>
+          <span class="skill-pill">物聯網程式設計（IoT）</span>
+          <span class="skill-pill">影像處理</span>
+          <span class="skill-pill">資訊安全管理</span>
+          <span class="skill-pill">NVIDIA Isaac Sim 模擬實務</span>
+        </div>
+      </div>
+
+      <div class="sub-heading" style="margin-top: 1.5rem;">
+        <span>UCAN 職場共通職能診斷優勢</span>
+        <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">2026 / 12 施測結果（滿分 5 分）</span>
+      </div>
+
+      <div class="ucan-grid">
+        <div class="ucan-item">
+          <div class="ucan-row">
+            <span class="ucan-name">持續學習</span>
+            <span class="ucan-score">5.0 / 5・PR 99</span>
+          </div>
+          <div class="ucan-track"><div class="ucan-fill" style="width: 100%;"></div></div>
+        </div>
+
+        <div class="ucan-item">
+          <div class="ucan-row">
+            <span class="ucan-name">工作責任及紀律</span>
+            <span class="ucan-score">5.0 / 5・PR 99</span>
+          </div>
+          <div class="ucan-track"><div class="ucan-fill" style="width: 100%;"></div></div>
+        </div>
+
+        <div class="ucan-item">
+          <div class="ucan-row">
+            <span class="ucan-name">資訊科技應用</span>
+            <span class="ucan-score">5.0 / 5・PR 99</span>
+          </div>
+          <div class="ucan-track"><div class="ucan-fill" style="width: 100%;"></div></div>
+        </div>
+
+        <div class="ucan-item">
+          <div class="ucan-row">
+            <span class="ucan-name">團隊合作</span>
+            <span class="ucan-score">4.43 / 5・PR 75</span>
+          </div>
+          <div class="ucan-track"><div class="ucan-fill" style="width: 88.6%;"></div></div>
+        </div>
+
+        <div class="ucan-item">
+          <div class="ucan-row">
+            <span class="ucan-name">問題解決</span>
+            <span class="ucan-score">4.0 / 5・PR 72</span>
+          </div>
+          <div class="ucan-track"><div class="ucan-fill" style="width: 80%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 孟祥瑜 Rayssie・個人履歷
+    </footer>
+  </main>
+
+  <!-- 複製提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 一鍵複製聯絡方式
+    function copyText(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(message));
+      } else {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast(message);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // 展開／收合手風琴
+    function toggleAccordion(btn, panelId) {
+      const panel = document.getElementById(panelId);
+      const isOpen = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    // 歷年成績表學期篩選
+    function filterTranscript(sem, tabBtn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      tabBtn.classList.add('active');
+
+      const rows = document.querySelectorAll('#transcript-body tr');
+      rows.forEach(row => {
+        if (sem === 'all' || row.dataset.sem === sem) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // 捲動微幅淡入動畫
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 導覽列高亮目前所在區塊
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

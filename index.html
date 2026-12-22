@@ -1189,15 +1189,23 @@
         </div>
       </div>
 
-      <!-- 可展開／收合工作坊與講座清單 -->
+      <!-- 可展開／收合完整學校活動紀錄 -->
       <button class="accordion-btn" aria-expanded="false" onclick="toggleAccordion(this, 'activities-panel')">
-        <span>展開精選 AI、物聯網與跨領域工作坊／講座紀錄</span>
+        <span>展開完整參與學校活動紀錄（共 32 場次）</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
       </button>
 
       <div id="activities-panel" class="accordion-panel">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" onclick="filterActivities('all', this)">全部 (32)</button>
+          <button class="filter-tab" onclick="filterActivities('工作坊', this)">工作坊 (8)</button>
+          <button class="filter-tab" onclick="filterActivities('講座', this)">講座 (14)</button>
+          <button class="filter-tab" onclick="filterActivities('研習訓練', this)">研習／教育訓練 (8)</button>
+          <button class="filter-tab" onclick="filterActivities('其他', this)">其他 (2)</button>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -1208,15 +1216,39 @@
                 <th>主辦單位</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="highlight-row"><td class="num">2026-12-19</td><td>工作坊</td><td>【AI 學院】物聯網與智慧機器人模擬實務工作坊：NVIDIA Isaac Sim</td><td>資訊與設計學院</td></tr>
-              <tr><td class="num">2026-12-10</td><td>講座</td><td>【AI 學院】從創意發展到創造新提案：企劃思考與簡報表達實戰</td><td>資訊與設計學院</td></tr>
-              <tr><td class="num">2026-12-05</td><td>講座</td><td>【AI 學院】從真實數據到 AI 實戰：人工智能教學創新與進階應用</td><td>資訊與設計學院</td></tr>
-              <tr><td class="num">2026-10-29</td><td>講座</td><td>【財金系】看技法的威力：AI 案例應用示範</td><td>財金系</td></tr>
-              <tr><td class="num">2026-04–05</td><td>工作坊</td><td>英語 100：英語自由演講／談話工作坊（共參與 4 場次）</td><td>語言中心</td></tr>
-              <tr class="highlight-row"><td class="num">2025-11-28</td><td>工作坊</td><td>智慧物聯網實務工作坊 (2/2)</td><td>資訊與設計學院</td></tr>
-              <tr><td class="num">2025-10-09</td><td>講座</td><td>數位健康與運動國際學術講座（國際場／國內場）</td><td>人工智慧研究中心</td></tr>
-              <tr><td class="num">2024-11-15</td><td>講座</td><td>2024 CJCU 運動員照顧與運動表現國際學術講座</td><td>人工智慧研究中心</td></tr>
+            <tbody id="activities-body">
+              <tr data-cat="工作坊" class="highlight-row"><td class="num">2026-12-19</td><td>工作坊</td><td>【AI College】物聯網與智慧機器人模擬實作工作坊：NVIDIA Isaac Sim</td><td>資訊暨設計學院</td></tr>
+              <tr data-cat="講座"><td class="num">2026-12-10</td><td>講座</td><td>【AI College】從創意發想到創新提案：企劃思維與簡報表達實戰</td><td>資訊暨設計學院</td></tr>
+              <tr data-cat="講座"><td class="num">2026-12-08</td><td>講座</td><td>非本科系也能進半導體？陽明交大「電子與光子學士後學位學程」跨域經驗分享會</td><td>推教中心</td></tr>
+              <tr data-cat="講座" class="highlight-row"><td class="num">2026-12-05</td><td>講座</td><td>【AI College】從真實資料到 AI 實戰：人工智慧教學創新與進階應用</td><td>資訊暨設計學院</td></tr>
+              <tr data-cat="講座"><td class="num">2026-11-25</td><td>講座</td><td>【主題式課程】升學型講座-大學做了什麼，讓我決定考研？從備考心態到研究所想像與現實</td><td>教學資源中心</td></tr>
+              <tr data-cat="講座"><td class="num">2026-11-19</td><td>講座</td><td>【115年深耕計畫A6-1】職場禮儀-不被翻白眼的請教前輩法</td><td>職涯發展中心</td></tr>
+              <tr data-cat="工作坊"><td class="num">2026-11-18</td><td>工作坊</td><td>【面具下的自己】流體畫與人際對話工作坊</td><td>諮商中心</td></tr>
+              <tr data-cat="講座"><td class="num">2026-10-29</td><td>講座</td><td>【財金系】看見技術的威力：AI案例應用示範</td><td>財金系</td></tr>
+              <tr data-cat="講座"><td class="num">2026-10-21</td><td>講座</td><td>【財金系】投資理財早知道—以股票、基金投資為例</td><td>財金系</td></tr>
+              <tr data-cat="講座"><td class="num">2026-10-08</td><td>講座</td><td>[資工系] 下一站，升級您的競爭力：4+1雙學士 × 碩士升學講座</td><td>資工系</td></tr>
+              <tr data-cat="其他"><td class="num">2026-09-21</td><td>其他</td><td>【完善就學】115-1學期起飛生多元輔助獎勵金說明會(第二場次)</td><td>教學資源中心</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2026-06-12</td><td>研習</td><td>【115年高教深耕計畫A6-2-1】「畢業校友動向暨雇主滿意度調查分析平台」教育訓練第一場</td><td>職涯發展中心</td></tr>
+              <tr data-cat="工作坊"><td class="num">2026-05-27</td><td>工作坊</td><td>英語100：English Free Talk(星期三加開) 5/27 場次</td><td>語文中心</td></tr>
+              <tr data-cat="講座"><td class="num">2026-05-26</td><td>講座</td><td>臺灣港務港勤股份有限公司-徵才說明會</td><td>職涯發展中心</td></tr>
+              <tr data-cat="工作坊"><td class="num">2026-05-20</td><td>工作坊</td><td>英語100：English Free Talk(星期三加開) 5/20 場次</td><td>語文中心</td></tr>
+              <tr data-cat="工作坊"><td class="num">2026-05-20</td><td>工作坊</td><td>主題式課程-創業型講座:創業真的和你想的一樣嗎？一段真實經歷帶你看見答案</td><td>教學資源中心</td></tr>
+              <tr data-cat="工作坊"><td class="num">2026-05-13</td><td>工作坊</td><td>英語100：English Free Talk(星期三加開) 5/13 場次</td><td>語文中心</td></tr>
+              <tr data-cat="講座"><td class="num">2026-04-22</td><td>講座</td><td>婦女及兒少福利與實務工作</td><td>社工系</td></tr>
+              <tr data-cat="工作坊"><td class="num">2026-04-22</td><td>工作坊</td><td>英語100：English Free Talk(星期三加開) 4/22 場次</td><td>語文中心</td></tr>
+              <tr data-cat="講座"><td class="num">2026-04-15</td><td>講座</td><td>社會安全網</td><td>社工系</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2026-04-10</td><td>教育訓練</td><td>04/10 你的原創有幾分~Turnitin比對系統</td><td>圖書館</td></tr>
+              <tr data-cat="工作坊" class="highlight-row"><td class="num">2025-11-28</td><td>工作坊</td><td>智慧物聯網實務工作坊(2/2)</td><td>資訊暨設計學院</td></tr>
+              <tr data-cat="其他" class="highlight-row"><td class="num">2025-11-26</td><td>其他</td><td>114-1 英語簡報比賽</td><td>語文中心</td></tr>
+              <tr data-cat="講座"><td class="num">2025-10-09</td><td>講座</td><td>數位健康與運動國際學術講座(國際場)</td><td>人工智慧研究中心</td></tr>
+              <tr data-cat="講座"><td class="num">2025-10-09</td><td>講座</td><td>數位健康與運動國際學術講座(國內場)</td><td>人工智慧研究中心</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2025-09-04</td><td>研習</td><td>114學年度 反毒志願者培訓宣導</td><td>校安中心</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2025-06-13</td><td>研習</td><td>【114年深耕計畫A6-2-1】「畢業校友動向暨雇主滿意度調查分析平台」教育訓練第二場</td><td>職涯發展中心</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2024-12-30</td><td>教育訓練</td><td>114全大運志工訓練-第17週-賽會志工實務分享</td><td>生輔組</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2024-12-23</td><td>教育訓練</td><td>114全大運志工訓練-第16週-賽會志願服務現場分工與管理</td><td>生輔組</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2024-12-16</td><td>教育訓練</td><td>114全大運志工訓練-第15週-全大運賽事導讀</td><td>生輔組</td></tr>
+              <tr data-cat="研習訓練"><td class="num">2024-11-25</td><td>教育訓練</td><td>114全大運志工訓練-第12週-大型活動志願服務基礎認知</td><td>生輔組</td></tr>
+              <tr data-cat="講座"><td class="num">2024-11-15</td><td>講座</td><td>&lt;長榮大學31週年校慶&gt;2024 CJCU運動員照護與運動表現國際學術講座</td><td>人工智慧研究中心</td></tr>
             </tbody>
           </table>
         </div>
@@ -1377,12 +1409,27 @@
 
     // 歷年成績表學期篩選
     function filterTranscript(sem, tabBtn) {
-      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      tabBtn.parentElement.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
       tabBtn.classList.add('active');
 
       const rows = document.querySelectorAll('#transcript-body tr');
       rows.forEach(row => {
         if (sem === 'all' || row.dataset.sem === sem) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // 學校活動分類篩選
+    function filterActivities(cat, tabBtn) {
+      tabBtn.parentElement.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      tabBtn.classList.add('active');
+
+      const rows = document.querySelectorAll('#activities-body tr');
+      rows.forEach(row => {
+        if (cat === 'all' || row.dataset.cat === cat) {
           row.style.display = '';
         } else {
           row.style.display = 'none';

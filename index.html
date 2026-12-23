@@ -631,6 +631,158 @@
       font-weight: 700;
     }
 
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(67, 84, 98, 0.1);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--slate-dark);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-badge {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #FAF6F0;
+      background: rgba(67, 84, 98, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .project-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .project-subtitle {
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .project-tag {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      background: var(--sage-tint);
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+    }
+
+    .project-tag:nth-child(even) {
+      background: var(--slate-tint);
+      color: var(--slate-dark);
+      border-color: var(--slate-border);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.82rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .project-btn.primary {
+      background: var(--sage);
+      color: #FFFFFF;
+      border: 1px solid var(--sage-dark);
+    }
+
+    .project-btn.primary:hover {
+      background: var(--sage-dark);
+      color: #FFFFFF;
+    }
+
+    .project-btn.secondary {
+      background: var(--slate-tint);
+      color: var(--slate-dark);
+      border: 1px solid var(--slate-border);
+    }
+
+    .project-btn.secondary:hover {
+      background: var(--slate);
+      color: #FFFFFF;
+      border-color: var(--slate);
+    }
+
+    .project-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+    }
+
     /* Timeline (Experience & Activities) */
     .timeline {
       position: relative;
@@ -906,6 +1058,7 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .projects-grid,
       .ucan-grid {
         grid-template-columns: 1fr;
       }
@@ -963,6 +1116,7 @@
       <ul class="nav-links">
         <li><a href="#about">關於我</a></li>
         <li><a href="#education">學歷與成績</a></li>
+        <li><a href="#projects">精選專案</a></li>
         <li><a href="#experience">培訓與活動</a></li>
         <li><a href="#honors">榮譽與獎學金</a></li>
         <li><a href="#skills">證照與職能</a></li>
@@ -1186,6 +1340,76 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- 4. 精選專案作品 -->
+    <section id="projects" class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">精選專案作品</h2>
+        <span class="section-en">Projects</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: 迷霧鎮謎案 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <img src="assets/misty-town-preview.svg" alt="迷霧鎮謎案遊戲場景預覽" loading="lazy" />
+            <span class="project-badge">Multi-Agent・RAG</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">迷霧鎮謎案（Misty Town）</h3>
+            <div class="project-subtitle">Multi-Agent RAG 互動推理網頁遊戲</div>
+            <p class="project-desc">
+              以 Python 與原生前端打造的多角色推理系統：5 位角色各自隔離 <code>agent.md</code>（System Prompt）與 <code>knowledge.md</code>（知識庫），由 <code>engine.py</code> 實作 Bigram RAG 檢索與對話狀態機（追蹤追問次數、證據與失言條件），秘密段落未達鬆口條件前不送入 LLM，並具備離線規則模式與自動化測試。
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">JavaScript / HTML</span>
+              <span class="project-tag">Bigram RAG</span>
+              <span class="project-tag">Groq / Gemini LLM</span>
+              <span class="project-tag">Render</span>
+            </div>
+            <div class="project-links">
+              <a class="project-btn primary" href="https://misty-town.onrender.com" target="_blank" rel="noopener noreferrer">
+                線上試玩 (Live Demo) ↗
+              </a>
+              <a class="project-btn secondary" href="https://github.com/Rayssie/misty-town-ver1" target="_blank" rel="noopener noreferrer">
+                GitHub 原始碼
+              </a>
+            </div>
+            <p class="project-note">※ 部署於 Render 免費方案，初次開啟可能需喚醒約 30–50 秒。</p>
+          </div>
+        </article>
+
+        <!-- Project 2: 多益美漫單字圖卡 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <img src="assets/toeic-card-preview.png" alt="多益美漫單字圖卡 engineer 成品預覽" loading="lazy" />
+            <span class="project-badge">AI Agent Workflow</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">多益美漫單字圖卡系統</h3>
+            <div class="project-subtitle">AI Agent 兩階段確認教學圖卡工作流</div>
+            <p class="project-desc">
+              結合個人大三下報考多益（TOEIC）目標，設計 <code>AGENTS.md</code> 兩階段確認規範：先撰寫並審核 <code>notes/</code> 單字筆記與多益考點，再獨立產出 16:9 純 CSS 美漫分鏡 HTML 圖卡與高解析度美漫插圖 PNG，已完成 6 組核心單字成品（cortisol、engineer、allocation、elevate 等）。
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">HTML / CSS 分鏡</span>
+              <span class="project-tag">AI Agent 規範</span>
+              <span class="project-tag">Markdown 知識庫</span>
+              <span class="project-tag">GitHub Pages</span>
+            </div>
+            <div class="project-links">
+              <a class="project-btn primary" href="https://rayssie.github.io/toeic-comic-cards/html/003-engineer.html" target="_blank" rel="noopener noreferrer">
+                線上圖卡成品 (engineer) ↗
+              </a>
+              <a class="project-btn secondary" href="https://github.com/Rayssie/toeic-comic-cards" target="_blank" rel="noopener noreferrer">
+                GitHub 原始碼
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 

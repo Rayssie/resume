@@ -188,6 +188,24 @@
       color: #FAF6F0;
     }
 
+    .photo-box {
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(28, 36, 42, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .hero-info {
       flex: 1;
       min-width: 0;
@@ -1136,6 +1154,10 @@
 
     <!-- 1. 個人頁首 -->
     <header class="hero reveal">
+      <div class="photo-box">
+        <img src="assets/resumephoto.jpg" alt="孟祥瑜個人照片" />
+      </div>
+
       <div class="hero-info">
         <div class="hero-name-row">
           <h1 class="hero-name">孟祥瑜</h1>
@@ -1427,7 +1449,7 @@
             <span class="item-date">2026 / 09 – 至今</span>
           </div>
           <div class="item-org">長榮大學（115-1 學期起）</div>
-          <p class="item-desc">負責學生宿舍網路連線異常排查、基礎網管維修與住戶技術支援，累積校園實務網路維運經驗。</p>
+          <p class="item-desc">負責學生宿舍網路連線異常排查、住戶基本網路問題解答，以及與網管工程師回報對接。</p>
         </div>
 
         <div class="timeline-item">
